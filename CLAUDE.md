@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude Code (claude.ai/code) in this repository: the **DHA Works admin portal** (Next.js 16, TypeScript). It was split from `apps/admin` of [DHA-Works-Platform](https://github.com/abdullah-automates31/DHA-Works-Platform) on 15 Nov 2026 with its history. The database, worker app and product documents stay in that repository; read `README.md` first.
+Guidance for Claude Code (claude.ai/code) in this repository: the **DHA Works admin portal** (Next.js 16, TypeScript). It was split from `apps/admin` of [DHA-Works-Platform](https://github.com/abdullah-automates31/DHA-Works-Platform) on 15 Nov 2026 with its history. This repository is `abdullah-automates31/DHAWorks-AdminPortal` (folder `C:\Users\Abdullah Ali\DHA Works - Admin Portal`). The database and product documents stay in the platform repository (folder `dha-works`). The worker app has its own repository since 29 Dec 2026: `abdullah-automates31/DHAWorks-Worker`, folder `DHA Works - Worker`. Read `README.md` first.
 
 ## Rules that must not be broken
 
@@ -35,8 +35,8 @@ A tested portal change goes straight to `main` (owner, 22 Dec 2026); a push depl
 
 ## State (29 Dec 2026)
 
-- **This version needs platform migration 0148 on DEV first** (`p_version`, `p_uploaded_at`, `p_expected`): without it decisions, document checks, categories and the payment note cannot be saved.
-- Live on Vercel: https://dhaworks-admin-portal.vercel.app (project `dhaworks-admin-portal`), built from `main`; portal code at `a9dfed1` (only documents after it). The DEV database has the platform migrations up to 0147; the portal needs no change for 0140 to 0147. There is no production database: the live portal shows DEV data (fake).
+- This version needs platform migration 0148 (`p_version`, `p_uploaded_at`, `p_expected`). **It is on DEV and TEST since 29 Dec.** Before a version that needs a new migration goes live, read the migration list of DEV.
+- Live on Vercel: https://dhaworks-admin-portal.vercel.app (project `dhaworks-admin-portal`), built from `main`; portal code at `79d204e` (only documents after it). The DEV database has the platform migrations up to 0148. There is no production database: the live portal shows DEV data (fake).
 - Sign-in with the emailed code works (Brevo IP blocking was switched off on 18 Nov). `ADMIN_SIGNIN_TICKETS` is on in Vercel since 20 Dec; a password sign-in with the database hook on is not confirmed yet.
 - Tests: 277 pass and 2 are skipped here (they read platform files); 296 in the platform copy.
 - Pull requests #1 and #2 of this repository are old and stay open: #1 is the screenshot check, which is off.
