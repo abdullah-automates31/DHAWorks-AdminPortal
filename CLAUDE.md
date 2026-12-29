@@ -2,6 +2,8 @@
 
 Guidance for Claude Code (claude.ai/code) in this repository: the **DHA Works admin portal** (Next.js 16, TypeScript). It was split from `apps/admin` of [DHA-Works-Platform](https://github.com/abdullah-automates31/DHA-Works-Platform) on 15 Nov 2026 with its history. This repository is `abdullah-automates31/DHAWorks-AdminPortal` (folder `C:\Users\Abdullah Ali\DHA Works - Admin Portal`). The database and product documents stay in the platform repository (folder `dha-works`). The worker app has its own repository since 29 Dec 2026: `abdullah-automates31/DHAWorks-Worker`, folder `DHA Works - Worker`. Read `README.md` first.
 
+**Start of a session:** the notes of earlier sessions (state of all apps, open questions, lessons) are on the owner's PC in `C:\Users\Abdullah Ali\.claude\projects\C--Users-Abdullah-Ali-dha-works\memory\MEMORY.md`; a session started in this folder does not load them by itself. Read the line marked START HERE and the file it links to. They are private: never copy them into this public repository.
+
 ## Rules that must not be broken
 
 - **Never the service-role key** in this app or its environment. The portal acts as the signed-in staff member; the database decides what is allowed.
