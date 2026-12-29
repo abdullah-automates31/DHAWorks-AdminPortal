@@ -1284,6 +1284,7 @@ export type Database = {
       }
       notifications: {
         Row: {
+          cleared_at: string | null
           created_at: string
           id: string
           job_id: string | null
@@ -1295,6 +1296,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          cleared_at?: string | null
           created_at?: string
           id?: string
           job_id?: string | null
@@ -1305,6 +1307,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          cleared_at?: string | null
           created_at?: string
           id?: string
           job_id?: string | null
@@ -2438,6 +2441,7 @@ export type Database = {
           job_id: string
           quote_id: string | null
           waive_reason: string | null
+          waived_amount: number | null
           waived_at: string | null
           waived_by: string | null
           worker_id: string
@@ -2451,6 +2455,7 @@ export type Database = {
           job_id: string
           quote_id?: string | null
           waive_reason?: string | null
+          waived_amount?: number | null
           waived_at?: string | null
           waived_by?: string | null
           worker_id: string
@@ -2463,6 +2468,7 @@ export type Database = {
           job_id?: string
           quote_id?: string | null
           waive_reason?: string | null
+          waived_amount?: number | null
           waived_at?: string | null
           waived_by?: string | null
           worker_id?: string
@@ -3026,6 +3032,7 @@ export type Database = {
           p_decision: Database["public"]["Enums"]["verification_decision"]
           p_profile: string
           p_reason: string
+          p_version?: string
         }
         Returns: undefined
       }
@@ -3061,7 +3068,10 @@ export type Database = {
         Args: { p_accounts: Json }
         Returns: undefined
       }
-      admin_dues_pay_to_save: { Args: { p_text: string }; Returns: undefined }
+      admin_dues_pay_to_save: {
+        Args: { p_expected?: string; p_text: string }
+        Returns: undefined
+      }
       admin_dues_payment_decide: {
         Args: {
           p_amount?: number
@@ -3069,6 +3079,10 @@ export type Database = {
           p_payment: string
           p_reason?: string
         }
+        Returns: undefined
+      }
+      admin_dues_quote_pause_save: {
+        Args: { p_enabled: boolean; p_grace_days: number; p_min_amount: number }
         Returns: undefined
       }
       admin_dues_record_payment: {
@@ -3313,6 +3327,7 @@ export type Database = {
       admin_update_category: {
         Args: {
           p_active: boolean
+          p_expected?: Json
           p_id: number
           p_name: string
           p_subtitle: string
@@ -3358,6 +3373,7 @@ export type Database = {
           p_doc: Database["public"]["Enums"]["document_type"]
           p_note: string
           p_profile: string
+          p_uploaded_at?: string
           p_verdict: string
         }
         Returns: undefined
@@ -3372,6 +3388,7 @@ export type Database = {
         Args: { p_bill_path: string; p_job_id: string }
         Returns: undefined
       }
+      can_read_job_media: { Args: { p_name: string }; Returns: boolean }
       can_upload_dues_proof: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -3446,6 +3463,7 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_fee_setting: { Args: { p_key: string }; Returns: boolean }
       is_filed_bill: { Args: { p_name: string }; Returns: boolean }
       is_job_owner: { Args: { p_job: string }; Returns: boolean }
       log_client_error: {
@@ -3473,6 +3491,7 @@ export type Database = {
         Returns: Json
       }
       my_payment_detail: { Args: { p_payment: string }; Returns: Json }
+      my_quote_pause: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_reports: {
         Args: { p_limit?: number; p_offset?: number }
         Returns: Json
@@ -3628,6 +3647,21 @@ export type Database = {
         Returns: number
       }
       start_job: { Args: { p_job_id: string }; Returns: undefined }
+      storage_cleanup_claim: {
+        Args: { p_limit?: number }
+        Returns: {
+          bucket_id: string
+          name: string
+        }[]
+      }
+      storage_cleanup_secret_matches: {
+        Args: { p_secret: string }
+        Returns: boolean
+      }
+      storage_cleanup_settle: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       submit_deactivation_request: {
         Args: { p_reason: string }
         Returns: string
@@ -3748,6 +3782,7 @@ export type Database = {
       }
       worker_may_see_job: { Args: { p_job: string }; Returns: boolean }
       worker_public_profile: { Args: { p_worker_id: string }; Returns: Json }
+      worker_sees_contact: { Args: { p_job: string }; Returns: boolean }
     }
     Enums: {
       account_status: "active" | "suspended"

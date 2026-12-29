@@ -33,11 +33,12 @@ A tested portal change goes straight to `main` (owner, 22 Dec 2026); a push depl
 - A stored document is shown with `DocFile`. A link to a person's jobs uses the person's ID (`features/jobs/filters.ts`), never the name.
 - A menu, tab, filter or page link contains `<LinkPending />`, so a click reacts at once (guard in `lib/phoneLayout.test.ts`); a slow part of a page gets its own `Suspense`.
 
-## State (23 Dec 2026)
+## State (29 Dec 2026)
 
+- **This version needs platform migration 0148 on DEV first** (`p_version`, `p_uploaded_at`, `p_expected`): without it decisions, document checks, categories and the payment note cannot be saved.
 - Live on Vercel: https://dhaworks-admin-portal.vercel.app (project `dhaworks-admin-portal`), built from `main`; portal code at `a9dfed1` (only documents after it). The DEV database has the platform migrations up to 0147; the portal needs no change for 0140 to 0147. There is no production database: the live portal shows DEV data (fake).
 - Sign-in with the emailed code works (Brevo IP blocking was switched off on 18 Nov). `ADMIN_SIGNIN_TICKETS` is on in Vercel since 20 Dec; a password sign-in with the database hook on is not confirmed yet.
-- Tests: 275 pass and 2 are skipped here (they read platform files); 294 in the platform copy.
+- Tests: 277 pass and 2 are skipped here (they read platform files); 296 in the platform copy.
 - Pull requests #1 and #2 of this repository are old and stay open: #1 is the screenshot check, which is off.
 - **This copy deliberately lacks the dues screenshot check** in `features/dues`: apply patches from the platform repository, never copy whole files.
 - There is no `.env` here: a local build needs placeholder `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
